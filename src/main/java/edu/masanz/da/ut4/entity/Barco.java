@@ -76,16 +76,6 @@ public class Barco {
 
     // endregion
 
-    @Override
-    public String toString() {
-        return this.color + "Barco{" +
-                "fila: \"" + fila + "\"" +
-                ", columna: \"" + columna + "\"" +
-                ", esVertical: \"" + vertical + "\"" +
-                ", longitud: \"" + longitud + "\"" +
-                ", vidas: \"" + vidas + "\"" +
-                '}' + Util.RESET;
-    }
     public boolean estaEn(int fila, int columna) {
         if (vertical) {
             if (this.columna != columna) { return false; }
@@ -114,5 +104,16 @@ public class Barco {
         System.out.println("¡Y HUNDIDO!");
     }
 
+    @Override
+    public String toString() {
+        return String.format("%s[%d,%d] en %s MIDE %d y tiene %d VIDAS%s",
+                color,
+                fila, columna, vertical ? "VERTICAL":"HORIZONTAL", longitud, vidas,
+                Util.RESET);
+    }
 
+    public static void main(String[] args) {
+        Barco barco = new Barco();
+        System.out.println(barco);
+    }
 }
